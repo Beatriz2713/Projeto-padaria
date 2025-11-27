@@ -1,0 +1,1603 @@
+/* RESET E GLOBAIS */
+* {/* reset CSS */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {/* rolagem suave */
+    scroll-behavior: smooth;
+    /* rolagem suave */
+}
+
+body {/* estilos globais do corpo */
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* fonte primária */
+    background-color: #FFFFFF;
+    /* cor de fundo */
+    color: #333333;
+    /* cor do texto */
+    color: #5B7C6B;
+    /* cor do texto alternativa */
+    overflow-x: hidden;
+    /* evita barra de rolagem horizontal */
+}
+
+
+
+
+
+/* ========== TIPOGRAFIA ========== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {/* estilos para títulos */
+    font-family: 'Playfair Display', serif;
+    /* fonte secundária */
+    font-weight: 700;
+    /* negrito */
+}
+
+p {/* estilos para parágrafos */
+    line-height: 1.6;
+    /* espaçamento entre linhas */
+}
+
+a {/* estilos para links */
+    color: #D97A6E;
+    /* cor dos links */
+    text-decoration: none;
+    /* remove sublinhado */
+    transition: color 0.3s ease;
+    /* transição suave */
+}
+
+a:hover {/* estilos para links ao passar o mouse */
+    color: #C56A5D;
+    /* cor dos links ao passar o mouse */
+}
+
+button {/* estilos para botões */
+    font-family: 'Poppins', sans-serif;
+    /* fonte dos botões */
+    border: none;
+    /* remove borda */
+    cursor: pointer;
+    /* cursor pointer */
+}
+
+
+
+
+
+
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {/* largura da barra de rolagem */
+    width: 10px;
+    /* largura vertical */
+}
+
+::-webkit-scrollbar-track {
+    background: #F5EFE7;
+    /* cor do trilho */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #D97A6E;
+    /* cor do polegar */
+    border-radius: 5px;
+    /* borda arredondada */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #C56A5D;
+    /* cor do polegar ao passar o mouse */
+}
+
+::selection {
+    background-color: #D97A6E;
+    /* cor de fundo ao selecionar texto */
+    color: #FFFFFF;
+    /* cor do texto ao selecionar */
+}
+
+
+
+
+
+
+
+/* ========== ANIMAÇÕES ========== */
+@keyframes fadeIn {/* animação de fade-in */
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {/* animação de slide-in da esquerda */
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        /* estado final */
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {/* animação de slide-in da direita */
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {/* animação de fade-in para cima */
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {/* animação de flutuação */
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes slideUp {/* animação de slide para cima */
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+
+/* ========== HEADER ========== */
+.header {/* estilos do cabeçalho */
+    background-color: #5B7C6B;/* cor igual ao modelo */
+    color: #FFFFFF;/* cor do texto */
+    padding: 1rem 2rem;/* cabeçalho menor */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.25);/* borda suave igual ao modelo */
+}
+
+.header.scrolled {/* estilos ao rolar */
+    padding: 0.5rem 1.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {/* contêiner do cabeçalho */
+    max-width: 1400px; 
+    width: 100%; 
+    margin: 0 auto; /* centraliza horizontalmente */
+    display: flex; /* layout flexível */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.right-menu { /* contêiner do menu à direita */
+    display: flex;
+    align-items: center;
+    gap: 3rem; /* espaço entre o botão e o menu */
+    margin-left: auto; 
+}
+
+
+
+
+
+
+
+
+/* LOGO */
+.logo {/* estilos do logo */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    /* espaçamento entre imagem e texto */
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.logo-img {/* estilos da imagem do logo */
+    width: 85px;
+    /* tamanho ideal como no modelo */
+    height: auto;
+}
+
+.logo-text {/* estilos do texto do logo */
+    font-size: 1.80rem;
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+}
+
+.logo:hover {/* efeitos ao passar o mouse */
+    transform: scale(1.05);
+}
+
+.logo-icon {/* estilos do ícone do logo */
+    font-size: 2rem;
+}
+
+
+
+
+
+
+
+
+/* MENU */
+.nav-menu {/* estilos do menu de navegação */
+    display: flex;
+    gap: 2rem; /* mais leve */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-menu a {/* estilos dos links do menu */
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.nav-menu a::after {/* estilos do sublinhado dos links do menu */
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #D97A6E;
+    /* sublinhado suave, igual ao modelo */
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover { /* estilos dos links do menu ao passar o mouse */
+    color: #D97A6E;
+    /* hover rosado igual ao site modelo */
+}
+
+.nav-menu a:hover::after {/* estilos do sublinhado ao passar o mouse */
+    width: 100%;
+}
+
+/* menu mobile */
+.mobile-menu-btn { /* estilos do botão do menu mobile */
+    display: none;
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+
+
+
+
+
+
+
+
+/* ========== BOTÃO 'FAZER PEDIDO' ========== */
+.cta-btn { /* estilos do botão 'Fazer Pedido' */
+    display: inline-block; 
+    padding: 0.9rem 1.8rem; /* espaçamento interno */
+    background-color: #D97A6E;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem; /* tamanho da fonte */
+    font-weight: 600; /* negrito */
+    border-radius: 50px; 
+    text-decoration: none; 
+    box-shadow: 0 6px 18px rgba(217, 122, 110, 0.35); 
+    transition: all 0.35s ease;
+}
+
+.cta-btn:hover { /* estilos do botão ao passar o mouse */
+    background-color: #C56A5D;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(217, 122, 110, 0.45);
+}
+
+
+
+
+
+
+
+
+/* ========== HERO ========== */
+.hero {/* estilos da seção hero */
+    background: linear-gradient(135deg, #6f917f 0%, #7A9B8A 100%);
+    padding: 120px 2rem 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.hero.visible {/* torna a seção hero visível */
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.hero-content {/* contêiner do conteúdo hero */
+    max-width: 1400px; 
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 4rem; 
+    align-items: center; /* centraliza verticalmente */
+    margin-bottom: 4rem; 
+}
+
+.hero-text { /* estilos do texto hero */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    z-index: 10;
+    padding: 3rem;
+}
+
+.hero-title {/* estilos do título hero */
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.2;
+    margin: 0;
+    animation: slideInLeft 0.8s ease 0.2s backwards;
+}
+
+.hero-title .highlight { /* destaque no título hero */
+    color: #D97A6E;
+    display: block;
+}
+
+.hero-subtitle {/* estilos do subtítulo hero */
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    color: #F5EFE7;
+    margin: 0;
+    animation: slideInLeft 0.8s ease 0.4s backwards;
+}
+
+.cta-button {/* estilos do botão call-to-action */
+    align-self: flex-start;
+    padding: 1rem 2.5rem;
+    background-color: #D97A6E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(217, 122, 110, 0.3);
+    animation: slideInLeft 0.8s ease 0.6s backwards;
+}
+
+.cta-button:hover {/* estilos do botão ao passar o mouse */
+    background-color: #C56A5D;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(217, 122, 110, 0.4);
+}
+
+.hero-image {/* estilos da imagem hero */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: slideInRight 0.8s ease 0.3s backwards;
+}
+
+.image-placeholder {/* placeholder para a imagem hero */
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: float 3s ease-in-out infinite;
+}
+
+.wave-divider {/* divisor de onda na parte inferior da seção hero */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100px;
+    overflow: hidden;
+}
+
+.wave-divider svg {/* estilos do SVG do divisor de onda */
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+
+
+
+
+
+/* ========== PRODUTOS ========== */
+.products-section {/* seção de produtos */
+    background-color: #F5EFE7;
+    padding: 4rem 2rem;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.products-section.visible {/* torna a seção de produtos visível */
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.products-container {/* contêiner de produtos */
+    max-width: 1400px; /* largura máxima */
+    margin: 0 auto;
+}
+
+.section-header {/* cabeçalho da seção */
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {/* título da seção */
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #5B7C6B;
+    margin: 0 0 0.5rem 0;
+}
+
+.section-header p {/* descrição da seção */
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    color: #7A7A7A;
+    margin: 0;
+}
+
+.category-filters {
+    /* filtros de categoria */
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    /* botões de filtro */
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #D97A6E;
+    background-color: transparent;
+    color: #D97A6E;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-btn:hover {
+    /* botões de filtro ao passar o mouse */
+    background-color: #D97A6E;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    /* botão de filtro ativo */
+    background-color: #D97A6E;
+    color: #FFFFFF;
+}
+
+.icon {
+    /* ícones nos botões de filtro */
+    font-size: 1.2rem;
+}
+
+.products-grid {/* grade de produtos */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.product-card {
+    /* cartão de produto */
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    animation: slideUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.product-card:hover {
+    /* cartão de produto ao passar o mouse */
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    /* imagem do produto */
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #E8DCC8 0%, #F5EFE7 100%);
+}
+
+.image-placeholder-product {
+    /* placeholder para a imagem do produto */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .image-placeholder-product {
+    /* efeito de zoom na imagem do produto ao passar o mouse */
+    transform: scale(1.1);
+}
+
+.product-overlay {
+    /* sobreposição do produto */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(91, 124, 107, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-overlay {
+    /* torna a sobreposição visível ao passar o mouse */
+    opacity: 1;
+}
+
+.add-to-cart {
+    /* botão de adicionar ao carrinho */
+    padding: 0.75rem 1.5rem;
+    background-color: #D97A6E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart:hover {
+    /* botão de adicionar ao carrinho ao passar o mouse */
+    background-color: #C56A5D;
+    transform: scale(1.05);
+}
+
+.product-info {
+    /* informações do produto */
+    padding: 1.5rem;
+}
+
+.product-info h3 {
+    /* nome do produto */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: #5B7C6B;
+    margin: 0 0 0.5rem 0;
+}
+
+.product-description {
+    /* descrição do produto */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    color: #7A7A7A;
+    margin: 0 0 1rem 0;
+    /* espaço abaixo da descrição */
+    line-height: 1.5;
+}
+
+.product-footer {/* rodapé do produto */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {/* preço do produto */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #D97A6E;
+}
+
+.btn-details {/* botão de detalhes */
+    background: none;
+    border: none;
+    color: #5B7C6B;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.btn-details:hover {/* botão de detalhes ao passar o mouse */
+    color: #D97A6E;
+    transform: translateX(4px);
+}
+
+.image-placeholder-product img {/* estilos para a imagem do produto */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+
+
+
+
+
+/* ========== NOVIDADES / CARROSSEL ========== */
+.novidades-container { /* contêiner de novidades */
+    width: 100%;
+    padding: 60px 40px;
+    background: #fff7f0;
+    text-align: center;
+    
+}
+
+.novidades-titulo { /* título de novidades */
+    font-size: 2.4rem;
+    margin-bottom: 30px;
+    color: #5B7C6B;
+}
+
+/* SLIDER */
+.novidades-slider { /* contêiner do slider */
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.slide { /* cada slide */
+    display: none; /* Todas escondidas */
+    width: 100%; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 40px; 
+}
+
+.slide.texto { /* texto do slide */
+    text-align: left;
+}
+
+.slide h3 { /* título do slide */
+    font-size: 2rem;
+    margin-bottom: 10px;
+    margin-left: 2rem;   /* distância até a seta esquerda */
+
+}
+
+.slide p { /* parágrafo do slide */
+    font-size: 1.2rem; 
+    margin-left: 2rem;   /* distância até a seta esquerda */
+
+}
+
+.novidade-img { /* imagem da novidade */
+    width: 600px; 
+    border-radius: 20px;
+    animation: fade 0.6s ease;
+}
+
+/* Botões com setas */
+.arrow { /* botões de seta */
+    position: absolute;
+    background: transparent;
+    border: none;
+    font-size: 2.5rem;
+    cursor: pointer;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #5a2d0c;
+    padding: 10px;
+}
+
+.left { left: -40px; }
+.right { right: -40px; }
+
+.arrow:hover { /* botão de seta ao passar o mouse */
+    color: #d47b39;
+}
+
+/* Animação suave */
+@keyframes fade { 
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+
+
+
+
+
+
+
+/* ========== DESTAQUES ESPECIAIS ========== */
+.specials-section { /* seção de destaques especiais */
+    background-color: #eee2d3; /* mesma paleta do seu site */
+    padding: 4rem 2rem;
+}
+
+.specials-container { /* contêiner de destaques especiais */
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+ 
+.specials-title { /* título de destaques especiais */
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #5B7C6B;
+    margin-bottom: 0.5rem;
+}
+
+.specials-subtitle { /* subtítulo de destaques especiais */
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    color: #7A7A7A;
+    margin-bottom: 3rem;
+}
+
+.specials-grid { /* grade de destaques especiais */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.special-card { /* cartão de destaque especial */
+    background: #FFFFFF;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.special-card h3 { /* título do destaque especial */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #D97A6E;
+    margin-bottom: 0.7rem;
+}
+
+.special-card p { /* descrição do destaque especial */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #7A7A7A;
+    line-height: 1.6;
+}
+
+/* Efeito hover */
+.special-card:hover { /* efeito ao passar o mouse no cartão de destaque especial */
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.special-card { /* cartão de destaque especial */
+    background: #FFFFFF;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    text-align: center;
+}
+
+.special-img { /* imagem do destaque especial */
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+}
+
+
+
+
+
+
+
+
+
+/* ========== ABOUT ========== */
+.about-section {
+    /* seção sobre nós */
+    background-color: #A8C5A8;
+    padding: 4rem 2rem;
+    position: relative;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.about-section.visible {
+    /* torna a seção sobre nós visível */
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.about-container {
+    /* contêiner sobre nós */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.about-content {
+    /* conteúdo sobre nós */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-text h2 {
+    /* título sobre nós */
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #FFFFFF;
+    margin: 0 0 1.5rem 0;
+    animation: slideInLeft 0.8s ease 0.2s backwards;
+}
+
+.about-text p {
+    /* parágrafo sobre nós */
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #FFFFFF;
+    line-height: 1.8;
+    margin: 0 0 1.5rem 0;
+    animation: slideInLeft 0.8s ease 0.4s backwards;
+}
+
+.about-stats {
+    /* estatísticas sobre nós */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.stat {
+    /* cada estatística */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: slideInLeft 0.8s ease 0.6s backwards;
+}
+
+.number {
+    /* número da estatística */
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #D97A6E;
+}
+
+.label {
+    /* rótulo da estatística */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.about-image {
+    /* imagem sobre nós */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: slideInRight 0.8s ease 0.3s backwards;
+}
+
+.image-box {
+    /* caixa para a imagem sobre nós */
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    /*  fundamental para a imagem ficar dentro do quadrado */
+    animation: float 3s ease-in-out infinite;
+}
+
+.image-box img {
+    /*  estilos para a imagem dentro do quadrado */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /*  deixa a imagem bonita dentro do quadrado */
+    border-radius: 20px;
+}
+
+.wave-divider-top svg {
+    width: 000%;
+    height: 100%;
+    display: block;
+}
+
+
+
+
+
+
+
+/* ========== LOCALIZAÇÃO ========== */
+.location-section { /* seção de localização */
+    background: #F5EFE7;
+    padding: 5rem 2rem;
+}
+
+.location-container { /* contêiner de localização */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.location-title { /* título de localização */
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    color: #5B7C6B;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.location-subtitle { /* subtítulo de localização */ 
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #7A7A7A;
+    margin-bottom: 3rem;
+}
+
+.location-content { /* conteúdo de localização */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+/* INFO — lado esquerdo */
+.location-info { /* informações de localização */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.loc-item h3 { /* título do item de localização */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #5B7C6B;
+    margin-bottom: 0.3rem;
+}
+
+.loc-item p { /* descrição do item de localização */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #7A7A7A;
+}
+
+/* BOTÃO DE ROTA */
+.route-btn { /* botão de rota */
+    display: inline-block;
+    margin-top: 1rem;
+    background: #D97A6E;
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.route-btn:hover { /* botão de rota ao passar o mouse */
+    background: #C56A5D;
+    transform: translateY(-3px);
+}
+
+/* MAPA — lado direito */
+.location-map iframe { /* estilos do iframe do mapa */
+    width: 100%; 
+    height: 350px;
+    border: 0;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* RESPONSIVO */
+@media (max-width: 850px) { /* responsivo para telas menores que 850px */
+    .location-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+/* ========== AVALIAÇÕES ========== */
+.testimonials-section {/* seção de avaliações */
+    background: #a6be97;
+    padding: 5rem 2rem;
+}
+
+.testimonials-container { /* contêiner de avaliações */
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.testimonials-title { /* título de avaliações */
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    color: #5B7C6B;
+}
+
+.testimonials-subtitle { /* subtítulo de avaliações */
+    font-family: 'Poppins', sans-serif;
+    color: #7A7A7A;
+    margin-bottom: 3rem;
+}
+
+.testimonials-grid { /* grade de avaliações */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.testimonial-card { /* cartão de avaliação */
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover { /* cartão de avaliação ao passar o mouse */
+    transform: translateY(-8px);
+}
+
+.client-name { /* nome do cliente */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #5B7C6B;
+    margin-bottom: 0.3rem;
+}
+
+.stars { /* estrelas de avaliação */
+    color: #FFD700;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+}
+
+.client-review { /* avaliação do cliente */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #7A7A7A;
+    line-height: 1.5;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) { /* responsivo para telas menores que 900px */
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+
+/* ========== CONTACT ========== */
+.contact-section {
+    /* seção de contato */
+    background-color: #E8DCC8;
+    padding: 4rem 2rem;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.contact-section.visible {
+    /* torna a seção de contato visível */
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.contact-container {
+    /* contêiner de contato */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.contact-content {
+    /* conteúdo de contato */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.contact-info {
+    /* informações de contato */
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-left: 3rem;
+}
+
+.info-item {
+    /* cada item de informação */
+    display: flex;
+    gap: 1.5rem;
+    animation: slideInLeft 0.8s ease forwards;
+}
+
+.info-item:nth-child(1) {
+    /* primeiro item de informação */
+    animation-delay: 0.1s;
+}
+
+.info-item:nth-child(2) {
+    /* segundo item de informação */
+    animation-delay: 0.2s;
+}
+
+.info-item:nth-child(3) {
+    /* terceiro item de informação */
+    animation-delay: 0.3s;
+}
+
+.info-item:nth-child(4) {
+    /* quarto item de informação */
+    animation-delay: 0.4s;
+}
+
+.info-icon {
+    /* ícone do item de informação */
+    font-size: 2rem;
+    min-width: 50px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.info-item h3 {
+    /* título do item de informação */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: #5B7C6B;
+    margin: 0 0 0.25rem 0;
+}
+
+.info-item p {
+    /* descrição do item de informação */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #7A7A7A;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.contact-form {
+    /* formulário de contato */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: slideInRight 0.8s ease 0.2s backwards;
+}
+
+.form-group {
+    /* grupo de formulário */
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group input,
+.form-group textarea {
+    /* estilos dos campos de entrada */
+    padding: 1rem;
+    border: 2px solid #D97A6E;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    background-color: #FFFFFF;
+    color: #5B7C6B;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    /* estilos do placeholder */
+    color: #B0B0B0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    /* estilos ao focar no campo */
+    outline: none;
+    border-color: #5B7C6B;
+    box-shadow: 0 0 0 3px rgba(91, 124, 107, 0.1);
+}
+
+.form-group textarea {
+    /* estilos específicos para textarea */
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn {
+    /* botão de envio */
+    padding: 1rem;
+    background-color: #D97A6E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(217, 122, 110, 0.3);
+}
+
+.submit-btn:hover {
+    /* botão de envio ao passar o mouse */
+    background-color: #C56A5D;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(217, 122, 110, 0.4);
+}
+
+
+
+
+
+
+
+/* ========== FOOTER ========== */
+.footer {
+    /* rodapé */
+    background-color: #5B7C6B;
+    color: #FFFFFF;
+    padding: 3rem 2rem 1rem;
+}
+
+.footer-content {
+    /* contêiner do conteúdo do rodapé */
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h4 {
+    /* títulos das seções do rodapé */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: #D97A6E;
+    margin: 0 0 1rem 0;
+}
+
+.footer-section p {
+    /* parágrafos das seções do rodapé */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #E8DCC8;
+    margin: 0.5rem 0;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    /* listas das seções do rodapé */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section li {
+    /* itens das listas do rodapé */
+    margin: 0.5rem 0;
+}
+
+.footer-section a {
+    /* links das seções do rodapé */
+    color: #E8DCC8;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    /* links do rodapé ao passar o mouse */
+    color: #ffffff;
+}
+
+.social-links {
+    /* links sociais no rodapé */
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    /* cada link social */
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid #D97A6E;
+    border-radius: 20px;
+    color: #D97A6E;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    /* link social ao passar o mouse */
+    background-color: #D97A6E;
+    color: #FFFFFF;
+}
+
+.footer-bottom {
+    /* parte inferior do rodapé */
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #E8DCC8;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+}
+
+.footer-bottom p {
+    /* parágrafo da parte inferior do rodapé */
+    margin: 0;
+}
+
+
+
+
+
+
+
+/* ========== RESPONSIVIDADE ========== */
+@media (max-width: 768px) { /* telas menores que 768px */
+    .header {
+        padding: 1rem 1.5rem;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background-color: #5B7C6B;
+        padding: 1rem 0;
+        display: none;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-menu a {
+        padding: 0.75rem 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .logo-text {
+        font-size: 1.25rem;
+    }
+
+    .hero {
+        padding: 100px 1.5rem 0;
+        min-height: auto;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .image-placeholder {
+        width: 300px;
+        height: 300px;
+        font-size: 6rem;
+    }
+
+    .cta-button {
+        align-self: center;
+    }
+
+    .products-section {
+        padding: 2rem 1.5rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .product-image {
+        height: 200px;
+    }
+
+    .image-placeholder-product {
+        font-size: 3rem;
+    }
+
+    .about-section {
+        padding: 2rem 1.5rem;
+        padding-top: 6rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .about-text h2 {
+        font-size: 1.75rem;
+    }
+
+    .about-text p {
+        font-size: 0.95rem;
+    }
+
+    .about-stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .image-placeholder-about {
+        width: 250px;
+        height: 250px;
+        font-size: 6rem;
+    }
+
+    .wave-divider-top {
+        display: none;
+    }
+
+    .contact-section {
+        padding: 2rem 1.5rem;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer {
+        padding: 2rem 1.5rem 1rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .footer-section h4 {
+        font-size: 1.1rem;
+    }
+}

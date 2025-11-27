@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padaria - Padoca</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Responsividade -->
+    <link rel="stylesheet" href="responsive.css">
+
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <div class="logo">
+                <img class="logo-img" src="img/logo.png" alt="Logo">
+                <span class="logo-text">Padoca</span>
+            </div>
+
+            <div class="right-menu">
+                <a href="#" class="btn-pedido"></a>
+
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#home">Home</a>
+                    <a href="#products">Produtos</a>
+                    <a href="#novidades">Novidades</a>
+                    <a href="#about">Sobre</a>
+                    <a href="#contact">Contato</a>
+                </nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+                <a href="#" class="cta-btn">Fazer Pedido</a>
+
+            </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+
+            <!-- TEXTO -->
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Bem vindo à<br>
+                    <span class="highlight">Padoca</span>
+                </h1>
+
+                <p class="hero-subtitle">Deliciosos pães e bolos feitos com amor</p>
+
+                <button class="cta-button"
+                    onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                    Explore Nossos Produtos
+                </button>
+            </div>
+
+            <!-- IMAGEM PRINCIPAL -->
+            <div class="hero-image">
+                <img src="img/imagem_inicio.png" alt="Imagem principal">
+            </div>
+
+        </div>
+
+        <!-- ONDA -->
+        <div class="wave-divider">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="#F5EFE7"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="products" class="products-section">
+        <div class="products-container">
+            <div class="section-header">
+                <h2>Nossos Produtos</h2>
+                <p>Confira nossa deliciosa seleção de pães, bolos e doces</p>
+            </div>
+
+            <div class="category-filters" id="categoryFilters"></div>
+
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+
+        <div class="wave-divider-bottom">
+
+        </div>
+    </section>
+
+    <!-- NOVIDADES / CARROSSEL -->
+    <section id="novidades" class="novidades-container">
+
+        <h2 class="novidades-titulo">Novidades da Padoca </h2>
+
+        <div class="novidades-slider">
+
+            <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+
+            <div class="slide">
+                <div class="texto">
+                    <h3>Croissant recheado salgado</h3>
+                    <p>Camadas perfeitas de massa amanteigada com recheio salgado delicioso.</p>
+                </div>
+                <img src="img/croissant_recheado.png" alt="Croissant Recheado" class="novidade-img">
+            </div>
+
+            <div class="slide">
+                <div class="texto">
+                    <h3>Bolo Red Velvet</h3>
+                    <p>Super macio, com cobertura cremosa de cream cheese artesanal.</p>
+                </div>
+                <img src="img/bolo_red.png" alt="Bolo Red Velvet" class="novidade-img">
+            </div>
+
+            <div class="slide">
+                <div class="texto">
+                    <h3>Donut de morango</h3>
+                    <p>Delicioso donut coberto com glacê de morango e granulados coloridos.</p>
+                </div>
+                <img src="img/donut.png" alt="Donut de Morango" class="novidade-img">
+            </div>
+
+            <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+
+        </div>
+
+    </section>
+
+    <!-- DESTAQUES ESPECIAIS -->
+    <section class="specials-section">
+        <div class="specials-container">
+            <h2 class="specials-title">Destaques da Semana</h2>
+            <p class="specials-subtitle">O melhor da Padoca, fresquinho todos os dias!</p>
+
+            <div class="specials-grid">
+
+                <div class="special-card">
+                    <img src="img/pao_fresco.png" class="special-img" alt="Pão do Dia">
+                    <h3>Pão do Dia</h3>
+                    <p>Fresco, crocante e saindo do forno toda manhã.</p>
+                </div>
+
+                <div class="special-card">
+                    <img src="img/pudim.png" class="special-img" alt="Doce da Semana">
+                    <h3>Doce da Semana</h3>
+                    <p>Uma receita especial criada para surpreender.</p>
+                </div>
+
+                <div class="special-card">
+                    <img src="img/cafe.png" class="special-img" alt="Café Especial">
+                    <h3>Café Especial</h3>
+                    <p>Grãos selecionados com aroma intenso e sabor marcante.</p>
+                </div>
+
+                <div class="special-card">
+                    <img src="img/combo.png" class="special-img" alt="Combo Promocional">
+                    <h3>Combo Promocional</h3>
+                    <p>Café + pão de queijo com preço especial.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre Nossa Padaria</h2>
+                    <p>Desde 2010, a Bakery oferece os melhores pães, bolos e doces da região. Utilizamos apenas
+                        ingredientes de qualidade premium e receitas tradicionais passadas de geração em geração.</p>
+                    <p>Nosso compromisso é oferecer produtos frescos, deliciosos e feitos com amor todos os dias. Cada
+                        item é preparado manualmente por nossos mestres padeiros com dedicação e carinho.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="number">15+</span>
+                            <span class="label">Anos de Tradição</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">50+</span>
+                            <span class="label">Produtos Diários</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">1000+</span>
+                            <span class="label">Clientes Felizes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-box">
+                        <img src="img/chefe.jfif" alt="Sobre Nós">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wave-divider-top">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="#F5EFE7"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section id="location" class="location-section">
+        <div class="location-container">
+
+            <h2 class="location-title">📍 Onde Estamos</h2>
+            <p class="location-subtitle">Venha nos visitar e sentir o cheirinho de pão fresquinho!</p>
+
+            <div class="location-content">
+
+                <!-- ESQUERDA — Endereço e informações -->
+                <div class="location-info">
+
+                    <div class="loc-item">
+                        <h3>Endereço</h3>
+                        <p>Rua das Flores, 123 - São Paulo, SP</p>
+                    </div>
+
+                    <div class="loc-item">
+                        <h3>Horário de Funcionamento</h3>
+                        <p>Seg a Sáb — 07h às 20h<br>Domingo — 08h às 18h</p>
+                    </div>
+
+                    <div class="loc-item">
+                        <h3>Estacionamento</h3>
+                        <p>Temos vagas próprias e fácil acesso pela avenida principal.</p>
+                    </div>
+
+                    <a href="https://www.google.com/maps/dir/-23.4043213,-46.854362/Padoca+Sem+Gl%C3%BAten+-+Avenida+Luiz+Jos%C3%A9+Sereno+-+Jardim+Ermida+II,+Jundia%C3%AD+-+SP/@-23.2571844,-47.0300864,11z/data=!4m9!4m8!1m1!4e1!1m5!1m1!1s0x94cf25f5d8728f7f:0xf32ddde7605de25!2m2!1d-46.9631364!2d-23.1912795?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D"
+                        target="_blank" class="route-btn">
+                        Traçar Rota
+                    </a>
+                </div>
+
+                <!-- DIREITA — Mapa -->
+                <div class="location-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.834111111!2d-46.655981000!3d-23.580000000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDM0JzQ4LjAiUyA0NsKwMzknMjEuNSJX!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="testimonials-container">
+
+            <h2 class="testimonials-title">O que nossos clientes dizem</h2>
+            <p class="testimonials-subtitle">Comentários reais de quem já provou nossas delícias</p>
+
+            <div class="testimonials-grid">
+
+                <!-- CARD 1 -->
+                <div class="testimonial-card">
+                    <h3 class="client-name">Ana Souza</h3>
+                    <div class="stars">★★★★★</div>
+                    <p class="client-review">
+                        “O melhor pão caseiro da região! Sempre fresquinho e muito saboroso.”
+                    </p>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="testimonial-card">
+                    <h3 class="client-name">Marcos Ribeiro</h3>
+                    <div class="stars">★★★★★</div>
+                    <p class="client-review">
+                        “A torta de morango é simplesmente perfeita! Atendimento sempre gentil.”
+                    </p>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="testimonial-card">
+                    <h3 class="client-name">Fernanda Lima</h3>
+                    <div class="stars">★★★★★</div>
+                    <p class="client-review">
+                        “Os bolos são maravilhosos. Encomendo todo mês para aniversários!”
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="section-header">
+                <h2>Entre em Contato</h2>
+                <p>Tem dúvidas? Queremos ouvir você!</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <div>
+                            <h3>Endereço</h3>
+                            <p>Rua das Flores, 123 - São Paulo, SP</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📞</span>
+                        <div>
+                            <h3>Telefone</h3>
+                            <p>(11) 3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">✉️</span>
+                        <div>
+                            <h3>Email</h3>
+                            <p>contato@padoca.com.br</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🕐</span>
+                        <div>
+                            <h3>Horário</h3>
+                            <p>Seg-Sex: 7h - 20h<br>Sab-Dom: 8h - 18h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <input type="text" placeholder="Seu Nome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Seu Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Seu Telefone">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Sua Mensagem" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Padoca</h4>
+                <p>Deliciosos pães e bolos feitos com amor desde 2010.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Produtos</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link">Facebook</a>
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">Twitter</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p>📍 Rua das Flores, 123</p>
+                <p>📞 (11) 3456-7890</p>
+                <p>✉️ contato@padoca.com.br</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Padoca. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
